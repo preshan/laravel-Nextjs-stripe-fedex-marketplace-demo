@@ -24,6 +24,11 @@ jobs:
       - name: Run Pint
         run: composer lint
 
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --force --no-interaction
+
       - name: Run Pest with coverage (min 70%)
         run: composer test:coverage
 
